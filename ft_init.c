@@ -6,10 +6,11 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:15:39 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/28 21:47:08 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/11/28 21:49:23 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "helpers.h"
 
 static int	stack_init(t_stack *s, size_t n)
 {
@@ -21,7 +22,7 @@ static int	stack_init(t_stack *s, size_t n)
 	return (1);
 }
 
-int ft_init_helper(t_data *d, int words, char *str)
+int	ft_init_helper(t_data *d, int words, char *str)
 {
 	int		init;
 	char	**tab;
