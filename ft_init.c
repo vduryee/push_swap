@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:15:39 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/27 10:33:59 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/11/28 20:55:53 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,6 @@ static int	stack_init(t_stack *s, size_t n)
 	s->size = 0;
 	s->capacity = n;
 	return (1);
-}
-
-int	flag_checker(t_data *d, int ac, char **av)
-{
-	if (!ft_strcmp(av[1], "--bench"))
-		return (bench_first_flag(d, ac, av));
-	return (algo_first_flag(d, ac, av));
 }
 
 int ft_init_helper(t_data *d, int words, char *str)
@@ -75,11 +68,15 @@ int ft_init(t_data *d, int ac, char **av)
 	int		fst;
 	int 	words;
 	
-	fst = flag_checker(d, ac, av);
-	words = ac - fst;
 	d->a.values = NULL;
 	d->b.values = NULL;
 	d->count = (t_counter){0};
+	fst = parse_flags(d, ac, av);
+	if (fst < 0)
+		return (0);
+	words = ac - fst;
+	if (words == 0)
+		return (stack_init(&d->a, 0) && stack_init(&d->b, 0));
 	d->space = has_whitespace(av);
 	if (d->space)
 	{

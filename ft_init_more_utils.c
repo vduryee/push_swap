@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:30:57 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/27 10:37:03 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/11/28 21:01:07 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,38 +38,24 @@ int	fill_stack(t_stack *a, size_t n, char **args)
 	return (1);
 }
 
-int	algo_first_flag(t_data *d, int ac, char **av)
+int	parse_flags(t_data *d, int ac, char **av)
 {
-	int	fst;
+	int	i;
+	int	algo;
 
-	fst = 1;
-	d->algo = algo_selector(av[1]);
-	d->bench = 0;
-	if (d->algo != -1)
-	{
-		fst = 2;
-		if ((ac > 2) && bench_check(av[2]))
-		{
-			d->bench = 1;
-			fst = 3;
-		}
-	}
-	else
-		d->algo = 0;
-	return (fst);
-}
-
-int	bench_first_flag(t_data *d, int ac, char **av)
-{
-	int	fst;
-
-	fst = 2;
 	d->algo = 0;
-	d->bench = 1;
-	if ((ac > 2) && algo_selector(av[2]) != -1)
+	d->bench = 0;
+	i = 1;
+	while (i < ac && av[i][0] == '-' && av[i][1] == '-')
 	{
-		d->algo = algo_selector(av[2]);
-		fst = 3;
+		algo = algo_selector(av[i]);
+		if (algo != -1)
+			d->algo = algo;
+		else if (!ft_strcmp(av[i], "--bench"))
+			d->bench = 1;
+		else
+			return (-1);
+		i++;
 	}
-	return (fst);
+	return (i);
 }
