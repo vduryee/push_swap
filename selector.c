@@ -32,10 +32,3 @@ int	algo_selector(char *arg)
 		return (0);
 	return (-1);
 }
-
-int	bench_check(char *arg)
-{
-	if (!ft_strcmp(arg, "--bench"))
-		return (1);
-	return (0);
-}
