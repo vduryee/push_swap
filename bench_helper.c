@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:32:47 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/27 11:20:05 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/11/30 14:56:07 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,15 +58,12 @@ int	count_ops(t_counter count)
 	total = 0;
 	total += count.sa;
 	total += count.sb;
-	total += count.ss;
 	total += count.pa;
 	total += count.pb;
 	total += count.ra;
 	total += count.rb;
-	total += count.rr;
 	total += count.rra;
 	total += count.rrb;
-	total += count.rrr;
 	return (total);
 }
 
