@@ -6,11 +6,10 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:31:46 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/27 13:56:10 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:48:45 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "structs.h"
 #include "bonus.h"
 
 static int	split_args()
