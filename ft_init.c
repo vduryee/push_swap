@@ -6,10 +6,11 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:15:39 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/01 10:22:10 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:31:23 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "structs.h"
 #include "helpers.h"
 
 static int	stack_init(t_stack *s, size_t n)
