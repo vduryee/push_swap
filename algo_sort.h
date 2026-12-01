@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:53:03 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/25 17:37:57 by alegaspa         ###   ########.fr       */
+/*   Updated: 2026/12/01 08:42:29 by alegaspa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 
 void	insert_sort(t_data *d);
 void	butterfly_sort(t_data *d);
+void	merge_sort(t_data *d);
 void	adaptive_sort(t_data *d);
 
 #endif
