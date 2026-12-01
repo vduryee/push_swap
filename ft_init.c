@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:15:39 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/01 10:31:23 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 12:23:09 by alegaspa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 static int	stack_init(t_stack *s, size_t n)
 {
-	s->values = malloc(sizeof(int) * (n + 1));
+	s->values = ft_calloc(sizeof(int), (n + 1));
 	if (s->values == NULL)
 		return (0);
 	s->size = 0;
