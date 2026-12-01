@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:31:46 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/01 10:48:45 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 17:35:15 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	check_args(t_data d, char *str)
 	int		i;
 
 	i = 0;
-	while (i < 12)
+	while (i < 11)
 	{
 		if(!ft_strcmp(str, args[i]))
 			return (1);
@@ -55,6 +55,7 @@ int main(int ac, char **av)
 	t_data	d;
 	char 	buffer[4];
 	int		i;
+	int		check;
 
 	d.init = ft_init(&d, ac, av);
 	if (!d.init)
@@ -64,7 +65,9 @@ int main(int ac, char **av)
 	}
 	if (ac > 2)
 	{
-		
+		check = checker_helper(d);
+		if (check)
+			write(1, "OK\n", 3);
 	}
 	else
 	{
