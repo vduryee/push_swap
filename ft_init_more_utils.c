@@ -6,11 +6,10 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:30:57 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/28 21:56:42 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:20:38 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "structs.h"
 #include "helpers.h"
 
 int	fill_stack(t_stack *a, size_t n, char **args)

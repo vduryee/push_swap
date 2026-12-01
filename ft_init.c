@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:15:39 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/28 21:49:23 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:22:10 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	stack_init(t_stack *s, size_t n)
 	return (1);
 }
 
-int	ft_init_helper(t_data *d, int words, char *str)
+int ft_init_helper(t_data *d, int words, char *str)
 {
 	int		init;
 	char	**tab;
@@ -65,8 +65,8 @@ int	ft_init(t_data *d, int ac, char **av)
 {
 	int		str;
 	int		fst;
-	int		words;
-
+	int 	words;
+	
 	d->a.values = NULL;
 	d->b.values = NULL;
 	d->count = (t_counter){0};
