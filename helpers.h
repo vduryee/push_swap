@@ -6,14 +6,12 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:25:16 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/28 22:00:01 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:52:15 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef HELPERS_H
 # define HELPERS_H
-
-# include "structs.h"
 
 void	ft_normalize(t_stack *a);
 int		ft_strcmp(const char *s1, const char *s2);
