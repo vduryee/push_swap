@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:23:48 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/11/27 10:34:34 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/11/28 21:54:54 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static void	handle_algo(t_data *d)
 int	main(int ac, char **av)
 {
 	t_data	d;
-	
+
 	if (ac <= 1)
 	{
 		write (2, "Error\n", 6);

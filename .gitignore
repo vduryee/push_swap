@@ -4,5 +4,6 @@ push_swap
 test
 args
 checker_linux
-.a
+libft.a
 .o
+.vscode
