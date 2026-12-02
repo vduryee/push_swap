@@ -30,9 +30,9 @@ static void exec_args(int args, t_data *d)
 	if (args == 3)
 		dswap(&d->a, &d->b, &d->count);
 	if (args == 4)
-		push(&d->a, &d->b, &d->count, 'a');
+		push(&d->b, &d->a, &d->count, 'a');
 	if (args == 5)
-		push(&d->b, &d->a, &d->count, 'b');
+		push(&d->a, &d->b, &d->count, 'b');
 	if (args == 6)
 		rotate(&d->a, &d->count, 'a');
 	if (args == 7)
@@ -47,31 +47,42 @@ static void exec_args(int args, t_data *d)
 		drev_rotate(&d->a, &d->b, &d->count);
 }
 
-static int checker_helper(t_data d)
+static void checker_helper(t_data d)
 {
 	size_t	i;
 
 	i = 0;
-	while (i < d.a.size -1)
+	if (d.a.size != 0 && d.b.size == 0)
 	{
-		if (d.a.values[i] < d.a.values[i + 1])
-			return (0);
-		i++;
+		while (i < d.a.size - 1)
+		{
+			if (d.a.values[i] < d.a.values[i + 1])
+			{
+				write(1, "KO\n", 3);
+				return ;
+			}
+			i++;
+		}
 	}
-	return (1);
+	if (d.b.size != 0)
+	{
+		write(1, "KO\n", 3);
+		return ;
+	}
+	write(1, "OK\n", 3);
 }
 
 int main(int ac, char **av)
 {
 	t_data d;
 	char **tab;
-	char str[5];
+	char *str;
+	char *tmp;
 	char c;
 	int args = 0;
 	int i = 0;
 	int j = 0;
 	int too_long = 0;
-	int	ok = 0;
 	// size_t bytes_read;
 	(void)av;
 	if (ac >= 2)
@@ -82,6 +93,7 @@ int main(int ac, char **av)
 		else
 		{
 			tab = malloc(sizeof(char *) * 5);
+			str = malloc(5);
 			while (/*(bytes_read = */read(0, &c, 1))/* > 0)*/
 			{
 				if (c != '\n')
@@ -98,19 +110,23 @@ int main(int ac, char **av)
 					return (0);
 				}
 				str[j] = '\0';
+				//strjoin start
+				str = ft_strjoin(str, " ");
+				tmp = strdup(str);
+				free(str);
+				//when while is done split the tmp and free it
+				//
 				tab[i] = strdup(str);
-				if (check_args(tab[i]))
-				{
-					i++;
-					j = 0;
-				}
-				else
+				if (!check_args(tab[i]))
 				{
 					write(2, "Error\n", 6);
 					return (0);
 				}
+				i++;
+				j = 0;
 			}
 			tab[4] = 0;
+			//cut here
 			i = 0;
 			while (tab[i] != 0)
 			{
@@ -122,11 +138,19 @@ int main(int ac, char **av)
 					i++;
 				}
 			}
-			ok = checker_helper(d);
-			if (ok)
-				write(1, "OK\n", 3);
-			else
-				write(1, "KO\n", 3);
+			//
+			//struct printer, debug only
+			int k = 2;
+			while (k > -1)
+            {
+                printf("%d\t", d.a.values[k]);
+                if (d.b.size > 0)
+                    printf("%d", d.b.values[k]);
+                printf("\n");
+                k--;
+            }
+			//
+			checker_helper(d);
 		}
 	}
 	return (0);
