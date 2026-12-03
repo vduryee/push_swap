@@ -6,17 +6,17 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:18:41 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/03 14:18:48 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/03 14:36:49 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bonus.h"
 
-int check_args(char *str)
+int	check_args(char *str)
 {
-	const char *args[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
-								   "rb", "rr", "rra", "rrb", "rrr"};
-	int i;
+	const char	*args[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
+		"rb", "rr", "rra", "rrb", "rrr"};
+	int			i;
 
 	i = 0;
 	while (i < 11)
@@ -28,7 +28,7 @@ int check_args(char *str)
 	return (0);
 }
 
-static void exec_args(int args, t_data *d)
+static void	exec_args(int args, t_data *d)
 {
 	if (args == 1)
 		swap(&d->a, &d->count, 'a');
@@ -47,14 +47,14 @@ static void exec_args(int args, t_data *d)
 	if (args == 8)
 		drotate(&d->a, &d->b, &d->count);
 	if (args == 9)
-		rev_rotate(&d->a, &d->count, 'a');	
+		rev_rotate(&d->a, &d->count, 'a');
 	if (args == 10)
-		rev_rotate(&d->b, &d->count, 'b');	
+		rev_rotate(&d->b, &d->count, 'b');
 	if (args == 11)
 		drev_rotate(&d->a, &d->b, &d->count);
 }
 
-static void checker_helper(t_data d)
+static void	checker_helper(t_data d)
 {
 	size_t	i;
 
@@ -79,8 +79,6 @@ static void checker_helper(t_data d)
 	write(1, "OK\n", 3);
 }
 
-
-
 static int	read_helper(t_data *d, int j, int too_long)
 {
 	char	c;
@@ -97,7 +95,7 @@ static int	read_helper(t_data *d, int j, int too_long)
 				str[j++] = c;
 			else
 				too_long = 1;
-			continue;
+			continue ;
 		}
 		str[j] = '\0';
 		j = 0;
@@ -109,12 +107,12 @@ static int	read_helper(t_data *d, int j, int too_long)
 	return (1);
 }
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_data d;
-	int	read;
-	int	j;
-	int	too_long;
+	t_data	d;
+	int		read;
+	int		j;
+	int		too_long;
 
 	read = 0;
 	j = 0;

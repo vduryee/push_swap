@@ -6,14 +6,13 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:34:35 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/03 14:13:13 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/03 14:20:54 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BONUS_H
 # define BONUS_H
 
-# include <stdlib.h>
 # include <unistd.h>
 # include "structs.h"
 # include "helpers.h"
