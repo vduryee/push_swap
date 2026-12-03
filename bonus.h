@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:34:35 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/02 11:50:06 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/03 14:13:13 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,8 @@ void	rotate(t_stack *s, t_counter *count, char c);
 void	dswap(t_stack *a, t_stack *b, t_counter *count);
 void	drotate(t_stack *a, t_stack *b, t_counter *count);
 void	drev_rotate(t_stack *a, t_stack *b, t_counter *count);
+int		check_args_helper(char *str);
+int		handle_error(char *str);
+int		check_args(char *str);
 
 #endif
