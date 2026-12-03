@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:18:41 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/03 14:36:49 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/03 16:42:40 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ static int	read_helper(t_data *d, int j, int too_long)
 		}
 		str[j] = '\0';
 		j = 0;
-		if ((too_long || j >= 4) || !check_args_helper(str))
+		if (too_long || j >= 4 || !check_args_helper(str))
 			return (handle_error(str));
 		exec_args(check_args_helper(str), d);
 	}

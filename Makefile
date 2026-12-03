@@ -6,7 +6,7 @@
 #    By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 17:44:17 by alegaspa          #+#    #+#              #
-#    Updated: 2026/12/03 14:54:43 by vduryee          ###   ########.fr        #
+#    Updated: 2026/12/03 15:45:29 by vduryee          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,8 +57,6 @@ CHECKER_OBJS	= $(filter-out main.o ops.o combined_ops.o,$(OBJS)) $(BONUS_OBJS)
 
 DEPFILE		= $(OBJS:.o=.d)
 BONUS_DEPFILE = $(BONUS_OBJS:.o=.d)
-
--include $(DEPFILE) $(BONUS_DEPFILE)
 
 all: $(NAME)
 

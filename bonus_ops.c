@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 10:42:44 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/12/01 10:49:10 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/03 17:09:50 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ void	rev_rotate(t_stack *s, t_counter *count, char c)
 
 	if (!s)
 		return ;
+	if (s->size == 1)
+		return ;
 	i = 0;
 	j = 1;
 	tmp = s->values[i];
@@ -76,6 +78,8 @@ void	rotate(t_stack *s, t_counter *count, char c)
 	int	j;
 
 	if (!s)
+		return ;
+	if (s->size == 1)
 		return ;
 	i = s->size - 1;
 	tmp = s->values[i];
