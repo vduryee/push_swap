@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 10:42:44 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/12/03 17:09:50 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/03 17:32:22 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,10 @@
 
 void	swap(t_stack *s, t_counter *count, char c)
 {
-	int	tmp;
+	size_t	tmp;
 
+	if (!s || !count)
+		return ;
 	if (s->size > 1)
 	{
 		tmp = s->values[s->size - 1];
@@ -30,10 +32,12 @@ void	swap(t_stack *s, t_counter *count, char c)
 
 void	push(t_stack *from, t_stack *to, t_counter *count, char c)
 {
-	if (!from || !to)
+	if (!from || !to || !count)
 		return ;
 	if (from->size > 0)
 	{
+		if (to->size >= to->capacity)
+			return ;
 		to->values[to->size] = from->values[from->size - 1];
 		from->values[from->size - 1] = 0;
 		to->size++;
@@ -47,22 +51,19 @@ void	push(t_stack *from, t_stack *to, t_counter *count, char c)
 
 void	rev_rotate(t_stack *s, t_counter *count, char c)
 {
-	int		tmp;
+	size_t	tmp;
 	size_t	i;
-	int		j;
 
-	if (!s)
+	if (!s || !count)
 		return ;
-	if (s->size == 1)
+	if (s->size <= 1)
 		return ;
 	i = 0;
-	j = 1;
 	tmp = s->values[i];
-	while (i < s->size - 1)
+	while (i + 1 < s->size)
 	{
-		i = j - 1;
-		s->values[i] = s->values[j];
-		j++;
+		s->values[i] = s->values[i + 1];
+		i++;
 	}
 	s->values[i] = tmp;
 	if (c == 'a')
@@ -73,13 +74,13 @@ void	rev_rotate(t_stack *s, t_counter *count, char c)
 
 void	rotate(t_stack *s, t_counter *count, char c)
 {
-	int	tmp;
-	int	i;
-	int	j;
+	size_t	tmp;
+	size_t	i;
+	size_t	j;
 
-	if (!s)
+	if (!s || !count)
 		return ;
-	if (s->size == 1)
+	if (s->size <= 1)
 		return ;
 	i = s->size - 1;
 	tmp = s->values[i];
