@@ -72,19 +72,65 @@ static void checker_helper(t_data d)
 	write(1, "OK\n", 3);
 }
 
+void ft_free_all(t_data *d, char *str)
+{
+	write (2, "Error\n", 6);
+	free(str);
+	free(d->a.values);
+	free(d->b.values);
+}
+
+int	check_args_helper(t_data *d, char *str)
+{
+	int	args;
+
+	args = 0;
+	args = (check_args(str));
+	if (!args)
+	{
+		ft_free_all(d, str);
+		return (0);
+	}
+	return (args);
+}
+
+static void	read_helper(t_data *d)
+{
+	char	c;
+	char	*str;
+	int 	j;
+	int		too_long;
+
+	j = 0;
+	too_long = 0;
+	str = malloc(5);
+	while (read(0, &c, 1))
+	{
+		if (c != '\n')
+		{
+			if (j < 4)
+				str[j++] = c;
+			else
+				too_long = 1;
+			continue;
+		}
+		if (too_long || j >= 4)
+		{
+			ft_free_all(d, str);
+			return ;
+		}
+		str[j] = '\0';
+		j = 0;
+		if (check_args_helper(d, str))
+			exec_args(check_args_helper(d, str), d);
+	}
+	free(str);
+}
+
 int main(int ac, char **av)
 {
 	t_data d;
-	char **tab;
-	char *str;
-	char *tmp;
-	char c;
-	int args = 0;
-	int i = 0;
-	int j = 0;
-	int too_long = 0;
-	// size_t bytes_read;
-	(void)av;
+
 	if (ac >= 2)
 	{
 		d.init = ft_init(&d, ac, av);
@@ -92,66 +138,11 @@ int main(int ac, char **av)
 			write (2, "Error\n", 6);
 		else
 		{
-			tab = malloc(sizeof(char *) * 5);
-			str = malloc(5);
-			while (/*(bytes_read = */read(0, &c, 1))/* > 0)*/
-			{
-				if (c != '\n')
-				{
-					if (j < (int)sizeof(str) - 1)
-						str[j++] = c;
-					else
-						too_long = 1;
-					continue;
-				}
-				if (too_long || j >= (int)sizeof(str) - 1)
-				{
-					write(2, "Error\n", 6);
-					return (0);
-				}
-				str[j] = '\0';
-				//strjoin start
-				str = ft_strjoin(str, " ");
-				tmp = strdup(str);
-				free(str);
-				//when while is done split the tmp and free it
-				//
-				tab[i] = strdup(str);
-				if (!check_args(tab[i]))
-				{
-					write(2, "Error\n", 6);
-					return (0);
-				}
-				i++;
-				j = 0;
-			}
-			tab[4] = 0;
-			//cut here
-			i = 0;
-			while (tab[i] != 0)
-			{
-				printf("tab[%d]: %s\n", i, tab[i]);
-				args = (check_args(tab[i]));
-				if (args)
-				{
-					exec_args(args, &d);
-					i++;
-				}
-			}
-			//
-			//struct printer, debug only
-			int k = 2;
-			while (k > -1)
-            {
-                printf("%d\t", d.a.values[k]);
-                if (d.b.size > 0)
-                    printf("%d", d.b.values[k]);
-                printf("\n");
-                k--;
-            }
-			//
+			read_helper(&d);
 			checker_helper(d);
 		}
+		free(d.a.values);
+		free(d.b.values);
 	}
 	return (0);
 }
