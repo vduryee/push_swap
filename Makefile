@@ -6,7 +6,7 @@
 #    By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 17:44:17 by alegaspa          #+#    #+#              #
-#    Updated: 2026/12/04 15:32:06 by vduryee          ###   ########.fr        #
+#    Updated: 2026/12/04 16:09:09 by vduryee          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -74,6 +74,7 @@ all:
 $(NAME): $(OBJS) $(LIBFT)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 	@echo $(NAME) compiled.
+	@$(MAKE) --no-print-directory banner
 
 $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR) --no-print-directory
@@ -102,5 +103,16 @@ re:
 	@$(MAKE) --no-print-directory all
 
 bonus: $(BONUS_NAME)
+
+banner:
+	@printf '\033[33m%s\033[0m\n' \
+		'	         /\'\
+		'	        /  \'\
+		'	       /    \'\
+		'	      /______\'\
+		'	     /\      /\'\
+		'	    /  \    /  \'\
+		'	   /    \  /    \'\
+		'	  /______\/______\'
 
 .PHONY: all clean fclean re bonus
