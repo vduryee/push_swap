@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:23:48 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/12/01 10:49:12 by alegaspa         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:21:47 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 static void	handle_algo(t_data *d)
 {
 	if (d->algo == 1)
-		insert_sort(d);
+		selection_sort(d);
 	else if (d->algo == 2)
 		butterfly_sort(d);
 	else if (d->algo == 3)

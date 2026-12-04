@@ -6,7 +6,7 @@
 #    By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 17:44:17 by alegaspa          #+#    #+#              #
-#    Updated: 2026/12/04 16:09:09 by vduryee          ###   ########.fr        #
+#    Updated: 2026/12/04 16:25:38 by vduryee          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,7 +27,7 @@ SRCS		= main.c\
 		  	selector.c\
 		  	ops.c\
 		  	combined_ops.c\
-		  	insert_sort.c\
+		  	selection_sort.c\
 		  	butterfly_sort.c\
 			butterfly_utils.c\
 			merge_sort.c\
@@ -73,7 +73,7 @@ all:
 
 $(NAME): $(OBJS) $(LIBFT)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
-	@echo $(NAME) compiled.
+	@echo $(NAME) compiled !
 	@$(MAKE) --no-print-directory banner
 
 $(LIBFT):
