@@ -1,4 +1,6 @@
 *.txt
+*.o
+*.d
 a.out
 push_swap
 test
@@ -6,5 +8,4 @@ args
 checker
 checker_linux
 libft.a
-.o
 .vscode

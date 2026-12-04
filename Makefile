@@ -6,7 +6,7 @@
 #    By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 17:44:17 by alegaspa          #+#    #+#              #
-#    Updated: 2026/12/04 14:30:52 by vduryee          ###   ########.fr        #
+#    Updated: 2026/12/04 15:32:06 by vduryee          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,13 +59,23 @@ CHECKER_OBJS	= $(filter-out main.o ops.o combined_ops.o,$(OBJS)) $(BONUS_OBJS)
 DEPFILE		= $(OBJS:.o=.d)
 BONUS_DEPFILE = $(BONUS_OBJS:.o=.d)
 
-all: $(NAME)
+all: 
+	@$(MAKE) --no-print-directory -q $(NAME); \
+	status=$$?; \
+	if [ $$status -eq 1 ]; then \
+		echo "Building $(NAME)..."; \
+		$(MAKE) --no-print-directory $(NAME); \
+	elif [ $$status -eq 0 ]; then \
+		echo "$(NAME) already compiled."; \
+	else \
+		exit $$status; \
+	fi
 
 $(NAME): $(OBJS) $(LIBFT)
-	@echo "Tkt ça process $< → $@"
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	@echo $(NAME) compiled.
 
-$(LIBFT): FORCE
+$(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR) --no-print-directory
 
 %.o: %.c $(HEAD) $(BONUS_HEAD)
@@ -78,18 +88,19 @@ $(BONUS_NAME): $(CHECKER_OBJS) $(LIBFT)
 clean:
 	@$(MAKE) -C $(LIBFT_DIR) clean --no-print-directory
 	@rm -f $(OBJS) $(BONUS_OBJS) $(DEPFILE) $(BONUS_DEPFILE)
-	@echo "Le bordel .o et .d  est nettoyé patron O7 !"
+	@echo "Removed objects and depfiles."
 
-fclean: clean
+fclean:
 	@$(MAKE) -C $(LIBFT_DIR) fclean --no-print-directory
+	@rm -f $(OBJS) $(BONUS_OBJS) $(DEPFILE) $(BONUS_DEPFILE)
 	@rm -f $(NAME) $(BONUS_NAME)
-	@echo "Wallah c'est tout propre chef !"
+	@echo "Everything has successfully been removed."
 
-re: fclean all
-	@echo "Tié un tigre RAWR !"
+re:
+	@echo "Recompiling $(NAME)..."
+	@$(MAKE) --no-print-directory fclean
+	@$(MAKE) --no-print-directory all
 
 bonus: $(BONUS_NAME)
 
-FORCE:
-
-.PHONY: all clean fclean re FORCE bonus
+.PHONY: all clean fclean re bonus
