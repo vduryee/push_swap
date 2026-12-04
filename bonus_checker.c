@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:18:41 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/03 17:38:24 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:18:38 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,12 +82,9 @@ static void	checker_helper(t_data d)
 static int	read_helper(t_data *d, int j, int too_long)
 {
 	char	c;
-	char	*str;
+	char	str[8];
 
-	str = malloc(5);
-	if (!str)
-		return (handle_error(str));
-	while (read(0, &c, 1))
+	while (read(0, &c, 1) > 0)
 	{
 		if (c != '\n')
 		{
@@ -99,13 +96,12 @@ static int	read_helper(t_data *d, int j, int too_long)
 		}
 		str[j] = '\0';
 		if (too_long || j >= 4 || !check_args_helper(str))
-			return (handle_error(str));
+			return (handle_error());
 		j = 0;
 		exec_args(check_args_helper(str), d);
 	}
 	if (j != 0 || too_long)
-		return (handle_error(str));
-	free(str);
+		return (handle_error());
 	return (1);
 }
 
@@ -113,25 +109,27 @@ int	main(int ac, char **av)
 {
 	t_data	d;
 	int		read;
+	int 	i;
 	int		j;
 	int		too_long;
 
 	read = 0;
+	i = 0;
 	j = 0;
 	too_long = 0;
-	if (ac >= 2)
+	if (ac < 2)
+		return (0);
+	while (i++ < ac && av[i][0] == '-' && av[i][1] == '-')
+		return (handle_error());
+	d.init = ft_init(&d, ac, av);
+	if (!d.init)
 	{
-		d.init = ft_init(&d, ac, av);
-		if (!d.init)
-			write (2, "Error\n", 6);
-		else
-		{
-			read = read_helper(&d, j, too_long);
-			if (read)
-				checker_helper(d);
-		}
-		free(d.a.values);
-		free(d.b.values);
+		free_stacks(&d);	
+		return (handle_error());
 	}
+	read = read_helper(&d, j, too_long);
+	if (read)
+		checker_helper(d);
+	free_stacks(&d);
 	return (0);
 }

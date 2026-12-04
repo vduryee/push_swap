@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:08:14 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/03 14:37:14 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:39:24 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,14 @@ int	check_args_helper(char *str)
 	return (args);
 }
 
-int	handle_error(char *str)
+int	handle_error(void)
 {
 	write(2, "Error\n", 6);
-	free(str);
 	return (0);
+}
+
+void	free_stacks(t_data *d)
+{
+	free(d->a.values);
+	free(d->b.values);
 }
