@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:18:41 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/04 14:18:38 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:26:19 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ int	main(int ac, char **av)
 {
 	t_data	d;
 	int		read;
-	int 	i;
+	int		i;
 	int		j;
 	int		too_long;
 
@@ -124,7 +124,7 @@ int	main(int ac, char **av)
 	d.init = ft_init(&d, ac, av);
 	if (!d.init)
 	{
-		free_stacks(&d);	
+		free_stacks(&d);
 		return (handle_error());
 	}
 	read = read_helper(&d, j, too_long);
