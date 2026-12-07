@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:47:03 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/12/01 10:33:42 by alegaspa         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:46:46 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	hide_and_seek_butterfly(t_data *d, int box, int range)
 	int	max_finder;
 	int	min_finder;
 	int	count;
-	
+
 	max_finder = d->a.size - 1;
 	min_finder = 0;
 	count = 0;
