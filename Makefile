@@ -6,7 +6,7 @@
 #    By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 17:44:17 by alegaspa          #+#    #+#              #
-#    Updated: 2026/12/07 09:50:17 by alegaspa         ###   ########.fr        #
+#    Updated: 2026/12/07 16:24:02 by alegaspa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ SRCS		= main.c\
 		  	selection_sort.c\
 		  	butterfly_sort.c\
 			butterfly_utils.c\
-			merge_sort.c\
+			radix_sort.c\
 			adaptive_sort.c\
 			bench_helper.c\
 			ft_printf.c\
