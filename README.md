@@ -17,16 +17,16 @@ Allowed operations:
 
 ### Algorithms
 
-| Flag | Strategy | Complexity |
-|------|----------|------------|
-| `--simple` | selection-style sort (push minimums to b, bring them back) | O(n²) |
-| `--medium` | butterfly sort on normalized ranks | O(n√n) |
-| `--complex` | merge sort on normalized ranks | O(n log n) |
-| `--adaptive` (default) | measures the disorder, then picks one of the above | depends |
+| Flag                   | Strategy                                                                       | Complexity |
+| ---------------------- | ------------------------------------------------------------------------------ | ---------- |
+| `--simple`             | selection-style sort (push minimums to b, bring them back) on normalized ranks | O(n²)      |
+| `--medium`             | butterfly sort on normalized ranks                                             | O(n√n)     |
+| `--complex`            | radix sort on normalized ranks                                                 | O(n log n) |
+| `--adaptive` (default) | picks one of the above depending on the calculated disorder                    | depends    |
 
 The input is first normalized (each value is replaced by its rank, 0 to n-1), which lets the sorting code work on small indexes whatever the original values were.
 
-**Disorder** is the number of inversions divided by the total number of pairs (0 = sorted, 1 = reversed). The adaptive mode uses selection sort when the disorder is below 0.2 , butterfly sort when it's between 0.2 and 0.5 included, merge sort otherwise.
+**Disorder** is the number of inversions divided by the total number of pairs (0 = sorted, 1 = reversed). The adaptive mode uses selection sort when the disorder is below 0.2 , butterfly sort when it's between 0.2 and 0.5 included, radix sort otherwise.
 
 **Butterfly sort** pushes elements to `b` in ranges that grow with a running counter, rotating `b` so small values end up on one side. It then pulls the largest value back to `a` one at a time, choosing `rb` or `rrb` by the shortest path. The range size is about 2.5 × √n.
 
@@ -36,12 +36,19 @@ The input is first normalized (each value is replaced by its rank, 0 to n-1), wh
 
 ```sh
 make          # builds libft, then push_swap
+```
+```sh
 make clean    # removes object files
+```
+```sh
 make fclean   # removes objects and binaries
+```
+```sh
 make re       # fclean + all
+```
+```sh
 make bonus    # bonus
 ```
-
 ### Usage
 
 ```sh
@@ -50,8 +57,14 @@ make bonus    # bonus
 
 ```sh
 ./push_swap 3 2 1
+```
+```sh
 ./push_swap --medium 5 -2 9 0 7
+```
+```sh
 ./push_swap "4 67 3 87 23"
+```
+```sh
 ARG="42 63 12 6"; ./push_swap --bench $ARG
 ```
 
@@ -84,10 +97,12 @@ The checker reuses the argument parsing and the stack code of `push_swap`. It ha
 - Wikipédia
 - Butterfly sort write-ups from the 42 community
 - Tester used: https://github.com/nda-cunh/push_swap_tester
+- Stackoverflow
+- Peer to peer 
 
 **AI usage:** an AI assistant (Claude) was used for code review, debugging, explanations of C concepts, test tooling (number generator, tester runner) and drafting this README. All code was understood, tested and integrated by the authors.
 
 ## Workflow
 
 - *vduryee* : handled the selection sort, the parsing and the bonus.
-- *alegaspa* : worked on the butterfly and merge sort algorithms.
+- *alegaspa* : worked on the butterfly, radix sort algorithms and optimization for every sort.
