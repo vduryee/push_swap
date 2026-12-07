@@ -28,7 +28,11 @@ The input is first normalized (each value is replaced by its rank, 0 to n-1), wh
 
 **Disorder** is the number of inversions divided by the total number of pairs (0 = sorted, 1 = reversed). The adaptive mode uses selection sort when the disorder is below 0.2 , butterfly sort when it's between 0.2 and 0.5 included, merge sort otherwise.
 
-**Butterfly sort** pushes elements to `b` in ranges that grow with a running counter, rotating `b` so small values end up on one side. It then pulls the largest value back to `a` one at a time, choosing `rb` or `rrb` by the shortest path. The range size is about 2.5 × √n.
+**Selection sort** (--simple) repeatedly finds the smallest value left in a, rotates a (ra or rra, whichever direction is shorter) until that value is on top, and pushes it to b with pb. Once a is empty, everything is pushed back with pa; since the minimums were pushed first, they end up on the bottom of b, so the values return to a in ascending order with the smallest on top. It is easy to get right and cheap on small or nearly sorted inputs, but each pick costs up to n/2 rotations, hence O(n²).
+
+**Butterfly sort** (--medium) pushes elements to `b` in ranges that grow with a running counter, rotating `b` so small values end up on one side. It then pulls the largest value back to `a` one at a time, choosing `rb` or `rrb` by the shortest path. The range size is about 2.5 × √n.
+
+**Radix sort** (--complex) works on the normalized ranks (0 to n-1), so only about log₂(n) bits matter. It makes one pass per bit, starting from the least significant (LSD). In a pass, each of the n elements of a is examined once: if the current bit is 0 it is pushed to b (pb), if it is 1 it is rotated to the bottom of a (ra). Then all of b is pushed back onto a (pa). Each pass is stable (elements with the same bit keep their relative order), so after the pass for the most significant bit the stack is sorted. The cost is about 2n operations per pass, giving O(n log n) overall, with a count that depends only on n and not on the initial order.
 
 ## Instructions
 
