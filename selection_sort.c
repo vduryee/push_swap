@@ -6,14 +6,14 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:00:33 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/07 16:47:05 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:23:15 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "structs.h"
 #include "ops.h"
 
-void	hide_and_seek_selection(t_data *d, int min)
+static void	hide_and_seek_selection(t_data *d, int min)
 {
 	int	finder;
 
@@ -26,14 +26,14 @@ void	hide_and_seek_selection(t_data *d, int min)
 		rotate(&d->a, &d->count, 'a');
 }
 
-void	selection_push_b_helper(t_data *d, int *min, int *p)
+static void	selection_push_b_helper(t_data *d, int *min, int *p)
 {
 	*min = *min + 1;
 	*p = 0;
 	swap(&d->b, &d->count, 'b');
 }
 
-void	selection_push_b(t_data *d)
+static void	selection_push_b(t_data *d)
 {
 	int	min;
 	int	p;
@@ -59,7 +59,7 @@ void	selection_push_b(t_data *d)
 	}
 }
 
-void	selection_push_a(t_data *d)
+static void	selection_push_a(t_data *d)
 {
 	while (d->b.size != 0)
 		push(&d->b, &d->a, &d->count, 'a');

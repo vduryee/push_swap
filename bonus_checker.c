@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:18:41 by vduryee           #+#    #+#             */
-/*   Updated: 2026/12/04 14:26:19 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/08 17:35:00 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,28 +79,30 @@ static void	checker_helper(t_data d)
 	write(1, "OK\n", 3);
 }
 
-static int	read_helper(t_data *d, int j, int too_long)
+static int	read_helper(t_data *d)
 {
 	char	c;
 	char	str[8];
+	int		tab[2];
 
+	ft_memset(tab, 0, 2);
 	while (read(0, &c, 1) > 0)
 	{
 		if (c != '\n')
 		{
-			if (j < 4)
-				str[j++] = c;
+			if (tab[0] < 4)
+				str[tab[0]++] = c;
 			else
-				too_long = 1;
+				tab[1] = 1;
 			continue ;
 		}
-		str[j] = '\0';
-		if (too_long || j >= 4 || !check_args_helper(str))
+		str[tab[0]] = '\0';
+		if (tab[1] == 1 || tab[0] >= 4 || !check_args_helper(str))
 			return (handle_error());
-		j = 0;
+		tab[0] = 0;
 		exec_args(check_args_helper(str), d);
 	}
-	if (j != 0 || too_long)
+	if (tab[0] != 0 || tab[1] == 1)
 		return (handle_error());
 	return (1);
 }
@@ -110,13 +112,9 @@ int	main(int ac, char **av)
 	t_data	d;
 	int		read;
 	int		i;
-	int		j;
-	int		too_long;
 
 	read = 0;
 	i = 0;
-	j = 0;
-	too_long = 0;
 	if (ac < 2)
 		return (0);
 	while (i++ < ac && av[i][0] == '-' && av[i][1] == '-')
@@ -127,7 +125,7 @@ int	main(int ac, char **av)
 		free_stacks(&d);
 		return (handle_error());
 	}
-	read = read_helper(&d, j, too_long);
+	read = read_helper(&d);
 	if (read)
 		checker_helper(d);
 	free_stacks(&d);

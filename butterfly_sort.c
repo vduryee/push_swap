@@ -6,7 +6,7 @@
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 14:55:04 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/11/26 09:15:40 by alegaspa         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:23:42 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "ops.h"
 #include "butterfly_utils.h"
 
-void	butterfly_push_b(t_data *d, int box, int range)
+static void	butterfly_push_b(t_data *d, int box, int range)
 {
 	static int	i = 0;
 	int			mid;
@@ -31,7 +31,7 @@ void	butterfly_push_b(t_data *d, int box, int range)
 	}
 }
 
-void	butterfly_push_a(t_data *d, int box, int range)
+static void	butterfly_push_a(t_data *d, int box, int range)
 {
 	int	i;
 	int	p;

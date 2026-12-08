@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bench_helper.c                                     :+:      :+:    :+:   */
+/*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:32:47 by vduryee           #+#    #+#             */
-/*   Updated: 2026/11/30 14:56:07 by vduryee          ###   ########.fr       */
+/*   Updated: 2026/12/08 15:12:28 by vduryee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,11 +44,12 @@ void	print_disorder(double disorder)
 {
 	int	i;
 
-	i = (int)(disorder * 10000.0 + 0.5);
+	i = (int)(disorder * 10000.0);
 	ft_printf_err("[bench] disorder: %d.", i / 100);
-	if (i & (100 < 10))
-		write(2, "0", 1);
-	ft_printf_err("%d%%\n", i % 100);
+	if ((i % 100) < 10)
+		ft_printf_err("0%d%%\n", i % 100);
+	else
+		ft_printf_err("%d%%\n", i % 100);
 }
 
 int	count_ops(t_counter count)

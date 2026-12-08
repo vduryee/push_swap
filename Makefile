@@ -6,7 +6,7 @@
 #    By: vduryee <vduryee@student.42angouleme.fr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 17:44:17 by alegaspa          #+#    #+#              #
-#    Updated: 2026/12/07 16:32:40 by vduryee          ###   ########.fr        #
+#    Updated: 2026/12/08 16:07:39 by vduryee          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,7 +32,7 @@ SRCS		= main.c\
 			butterfly_utils.c\
 			radix_sort.c\
 			adaptive_sort.c\
-			bench_helper.c\
+			bench.c\
 			ft_printf.c\
 			ft_printf_err_utils.c\
 			ft_printf_utils.c
@@ -120,4 +120,4 @@ banner:
 		'		 ⠀⠀⠀⠀⠀⠀⠀⠻⠄⠀⠉⠀⠈⣿⣿⠁⠀⠉⠀⠠⠟'\
 		'	 ⠀⠀⠀⠀⠀⠀⠀	⠀⠀⠀⠀⠀⠀⢘⡃'
 
-.PHONY: all clean fclean re bonus
+.PHONY: all clean fclean re bonus banner
